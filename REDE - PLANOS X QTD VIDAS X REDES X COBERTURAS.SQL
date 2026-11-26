@@ -539,3 +539,15 @@ FROM (
                    ON cer.nnumeplan = v.id_plano
 ORDER BY v.cod_plano,
          v.qtd_vidas
+
+
+-- FILTROS
+
+-- PLANO
+SELECT p.nnumeplan,
+       p.ccodiplan || ' - ' || p.cdescplan ||
+       CASE
+           WHEN p.nrgmsplan IS NOT NULL THEN ' (ANS ' || p.nrgmsplan || ')'
+           END
+FROM hssplan p
+ORDER BY 2
